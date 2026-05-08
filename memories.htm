@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="./fav.svg" type="image/x-icon">
+  <title>Memories 📸</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;600&display=swap"
+    rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #1a1a4e, #0d324d, #1a6b6b);
+      background-size: 400% 400%;
+      animation: auroraShift 18s ease infinite;
+      padding: 40px 20px 100px;
+      position: relative;
+    }
+
+    @keyframes auroraShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(
+        circle at 30% 20%,
+        rgba(100, 60, 180, 0.15) 0%,
+        transparent 50%
+      ),
+      radial-gradient(
+        circle at 70% 80%,
+        rgba(0, 200, 180, 0.1) 0%,
+        transparent 50%
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 60px;
+      animation: fadeInDown 1s ease-out;
+    }
+
+    @keyframes fadeInDown {
+      0% {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 4.5rem;
+      color: #e0c9ff;
+      text-shadow: 0 0 20px rgba(160, 100, 255, 0.7), 0 2px 15px rgba(0, 200, 180, 0.3);
+      margin-bottom: 15px;
+    }
+
+    .subtitle {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: rgba(200, 230, 255, 0.85);
+      text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.4);
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 3px;
+      height: 100%;
+      background: linear-gradient(180deg,
+          rgba(160, 100, 255, 0.6),
+          rgba(0, 200, 180, 0.5),
+          rgba(160, 100, 255, 0.6));
+      border-radius: 3px;
+      box-shadow: 0 0 12px rgba(100, 60, 220, 0.4);
+    }
+
+    .memory {
+      position: relative;
+      margin-bottom: 60px;
+      animation: fadeIn 1s ease-out backwards;
+    }
+
+    .memory:nth-child(1) {
+      animation-delay: 0.1s;
+    }
+
+    .memory:nth-child(2) {
+      animation-delay: 0.3s;
+    }
+
+    .memory:nth-child(3) {
+      animation-delay: 0.5s;
+    }
+
+    .memory:nth-child(4) {
+      animation-delay: 0.7s;
+    }
+
+    .memory:nth-child(5) {
+      animation-delay: 0.9s;
+    }
+
+    .memory:nth-child(6) {
+      animation-delay: 1.1s;
+    }
+
+    @keyframes fadeIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .memory-content {
+      width: 45%;
+      padding: 30px;
+      background: rgba(30, 20, 70, 0.45);
+      backdrop-filter: blur(20px) saturate(1.4);
+      -webkit-backdrop-filter: blur(20px) saturate(1.4);
+      border: 1px solid rgba(160, 100, 255, 0.35);
+      border-radius: 24px;
+      box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        0 4px 16px rgba(100, 60, 200, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .memory-content::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.1) 0%,
+        rgba(255, 255, 255, 0.05) 50%,
+        rgba(255, 255, 255, 0.1) 100%
+      );
+      border-radius: inherit;
+      z-index: -1;
+    }
+
+    .memory-content:hover {
+      transform: translateY(-5px) scale(1.02);
+      background: rgba(40, 25, 90, 0.6);
+      box-shadow:
+        0 16px 48px rgba(100, 60, 200, 0.3),
+        0 8px 24px rgba(0, 200, 180, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      border-color: rgba(0, 200, 180, 0.5);
+    }
+
+    .memory:nth-child(odd) .memory-content {
+      margin-left: auto;
+    }
+
+    .memory-icon {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #6a3de8, #00c8b4);
+      border: 3px solid rgba(220, 200, 255, 0.7);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      box-shadow: 0 4px 20px rgba(100, 60, 220, 0.5);
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: translateX(-50%) scale(1);
+        box-shadow: 0 4px 20px rgba(100, 60, 220, 0.5);
+      }
+      50% {
+        transform: translateX(-50%) scale(1.05);
+        box-shadow: 0 6px 25px rgba(0, 200, 180, 0.5);
+      }
+    }
+
+    .memory-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #c8a8ff;
+      margin-bottom: 10px;
+      text-shadow: 0 0 12px rgba(160, 100, 255, 0.5);
+    }
+
+    .memory-date {
+      font-size: 0.9rem;
+      color: #7de8df;
+      font-weight: 600;
+      margin-bottom: 10px;
+      text-shadow: 0 0 8px rgba(0, 200, 180, 0.4);
+    }
+
+    .memory-text {
+      font-size: 1rem;
+      color: rgba(220, 220, 255, 0.9);
+      line-height: 1.6;
+      text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .back-button {
+      position: fixed;
+      top: 30px;
+      left: 30px;
+      background: rgba(30, 20, 70, 0.5);
+      backdrop-filter: blur(15px) saturate(1.4);
+      -webkit-backdrop-filter: blur(15px) saturate(1.4);
+      border: 1px solid rgba(160, 100, 255, 0.4);
+      color: rgba(200, 168, 255, 0.95);
+      padding: 12px 25px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow:
+        0 6px 20px rgba(100, 60, 200, 0.2),
+        0 3px 10px rgba(0, 0, 0, 0.2);
+      z-index: 100;
+    }
+    .back-button:hover {
+      background: rgba(50, 30, 110, 0.7);
+      color: #7de8df;
+      transform: translateY(-2px);
+      box-shadow:
+        0 10px 30px rgba(0, 200, 180, 0.25),
+        0 5px 15px rgba(0, 0, 0, 0.2);
+      border-color: rgba(0, 200, 180, 0.6);
+    }
+    .sparkles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 50%;
+      animation: sparkleAnim 4s infinite ease-in-out;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+    }
+
+    @keyframes sparkleAnim {
+      0%, 100% {
+        opacity: 0;
+        transform: scale(0);
+      }
+      50% {
+        opacity: 0.7;
+        transform: scale(1.2);
+      }
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 3rem;
+      }
+
+      .subtitle {
+        font-size: 1.1rem;
+      }
+
+      .timeline::before {
+        left: 30px;
+      }
+
+      .memory-content {
+        width: calc(100% - 80px);
+        margin-left: 80px !important;
+      }
+
+      .memory-icon {
+        left: 30px;
+      }
+
+      .back-button {
+        top: 20px;
+        left: 20px;
+        padding: 10px 20px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <a href="index.htm" class="back-button">← Back</a>
+
+  <div class="sparkles" id="sparkles"></div>
+
+  <div class="container">
+    <div class="header">
+      <h1>მოგონებები</h1>
+      <p class="subtitle">4 თვეა გიცნოობ რა ნამუსით ავაწყო ეს ფეიჯი 💕</p>
+    </div>
+
+    <div class="timeline">
+      <div class="memory">
+        <div class="memory-icon">💫</div>
+        <div class="memory-content">
+          <h3 class="memory-title">პირველი შეხვედრა</h3>
+          <p class="memory-date">მოდი რაც გვახსოვს მაგაზე ვისაუბროთ</p>
+          <p class="memory-text">გათენდა სამი იანვარი,შეიძლება ოთხი, რას არ წარმოვიდგენდი 
+            მაგრამ გარაჟში რო ვინმეს გავიცნობდი იაგორას მერე და ეს ვიღაც გონებას ამირევდა ვერა,
+            მოკლედ მოხდა ეს ჩვენი შეხვედრა და მაგის მერე უბრალოდ დღე არ გასულა შენზე ფიქრის გარეშე
+          </p>
+        </div>
+      </div>
+
+      <div class="memory">
+        <div class="memory-icon">💝</div>
+        <div class="memory-content">
+          <h3 class="memory-title">პირველი დეითი</h3>
+          <p class="memory-date">სახინკლე რათქმაუნდა</p>
+          <p class="memory-text">ამდენი მიწერის მერე ხომ უნდა მენახე?
+              პატარა ტყუილით და უკანასკნელი გამბედაობით შემოგთავაზე შეხვედრა,
+            მე ხო ძააან კრეატიული ვარ ჰოდა რათქმაუნდა სახინკლეში წავედით,როგორც წყვილები შვებიან ძირითად,
+           მაგრამ ვინ ჩივა ამ ყყველაფერს, ამ დღეს ერთი ია შეინახო, აი მანდ ვიცოდი რომ სამუდამოდ ერთად ვიქნებოდით </p>
+        </div>
+      </div>
+
+      <div class="memory">
+        <div class="memory-icon">🌟</div>
+        <div class="memory-content">
+          <h3 class="memory-title">პირველი დღე</h3>
+          <p class="memory-date">აქ დაიწყო ყველაფერი </p>
+          <p class="memory-text">მეე ზოგადად ძალიან მიყვარს ფილმები და რათქმაუნდა შენი ნახვის გამო ყველაფერს ვიკადრებ,
+            ასე რომ ფილმის საყურებლად დაგპატიჟე რენდომ დღეს, შენც თურმე გრძნობები გქონია და ძალიან სასიყვარულო და პოზიტიური ფილმი აარჩიე,
+            დასრულების მერე უბრალოდ იმ ტბაში დახრჩობა მინდოდა თავის, მეერე სეირნობისას ჩემ ხელს ეთამაშებოდი
+            დააა უბრალოოოოდ მივხდვიი რომ მთელიიი ცხოვრება მინდა ჩემ ხელს შენი ხელი ამშვენებდეს
+          </p>
+        </div>
+      </div>
+
+      <div class="memory">
+        <div class="memory-icon">🎭</div>
+        <div class="memory-content">
+          <h3 class="memory-title">პირველი კოცნა</h3>
+          <p class="memory-date">დიდი დრო არ დაჭირდა</p>
+          <p class="memory-text">იმავე დღეს როდესაც ორმა ბატმა გადავწყვიტეთ რომ ჩვენ ერთად უნდა ვიაროთ აწი
+            რადგან მეგობრობა არ გამოგვიოდა დაა თურმეეე ვგიჟდებით ერთმანეთზეე (ვინ იფიქრებდა??) იმ დღესვე მაკოცე
+            ,კიდეკაიიი მაკოცეე თორე ჩემმი სიმორცხვის გამო შეიძლება პირველი კოცნა და პირველი პენსია ერთ დღეს გვქონოდა
+          </p>
+        </div>
+      </div>
+
+      <div class="memory">
+        <div class="memory-icon">🌈</div>
+        <div class="memory-content">
+          <h3 class="memory-title">პირველი მიყვარხარ</h3>
+          <p class="memory-date">მიყვააარხარრრრ გოგოოოოოოოოოო</p>
+          <p class="memory-text">ორი კაცმოძულე და ურთიერთობების მტერი რათქმაუნდა დავჯექით და ძალიან ცივ გონებაზე 
+            მივიღეთ გადაწყვეტილება ვენდოთ ორი თვის გაცნობიილ ადამიანს,თან აშკარად არაა ადეკვატურრსს,რავიცი აბა..... 
+            რათქმაუნდა არ ვიჩქარეთ ჩვენ არაფერი და ამ 62 დღეში.. ჰმმ ძაან ცოტაა ასე ჯობს 1440 საათში, ესეც ცოტაა .. 86400 წუთში? კარგი მოდი ასე იყოს 5184000 წამში
+            მივხვდი რომნ მორჩა ყველაფერიიიიი ძალიან მიყვარდიიი და რათქმაუნდა რომანტიკა მე არ მეშლება და გზად გითხარი როო ასეთი საქმეე მომივიდა
+            შენნც რათქმაუნდა ბევრი ფიქრის გარეშე ანთებული თვალებით დაამოწმე რო შენც დაიღუპე თურმე..
+          </p>
+        </div>
+      </div>
+
+      <div class="memory">
+        <div class="memory-icon">💖</div>
+        <div class="memory-content">
+          <h3 class="memory-title">აწ და მარადის </h3>
+          <p class="memory-date">ყველაფერი ხომ წინ არის</p>
+          <p class="memory-text">აქ არაფერი სრულდება, მე მხოლოდ პატარა მოვლენები ჩამოვთვალე რომელიც სამომავლოდ დიდ სიყვარულს დაუდებს საფუძველს
+            და მაგალითი იქნება სხვებისთვის..  შენნ გოოგგონიაა ახლაა მე ასეთ ტექსტს დავწერდ?  არაა სიყვარულოო
+            მოდი ახლა ჩემი სიტყვებით, არ დაგიწყებ სიყვარულის ახსნას,უბრალოოდ მთელი ცხოვრება მინდა აგიტო და სულ სულლლ ნერვები აგიშალო,
+            დაგცინოოოოო გეკაიფოოო და რავიიც გაცინებაც იყოს შიგადაშიგ (ბევრიიი) ასე როომმ ეს ყველაფერი კარგი მოგონებებია რომელსაც  
+            წლების მერე დავჯდებით გავიხსენებთ მანამდე ჯერ ბავშვებისთვიიის ბევრი ამბავი გვაქვს დასაგროვებელია
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Get name parameter from URL
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get("name");
+
+    // Update back button to include name
+    const backButton = document.querySelector('.back-button');
+    if (name) {
+      backButton.href = `index.htm?name=${encodeURIComponent(name)}`;
+    }
+
+    // Create sparkles
+    function createSparkle() {
+      const sparkle = document.createElement('div');
+      sparkle.className = 'sparkle';
+      sparkle.style.left = Math.random() * 100 + '%';
+      sparkle.style.top = Math.random() * 100 + '%';
+      sparkle.style.animationDelay = Math.random() * 3 + 's';
+      document.getElementById('sparkles').appendChild(sparkle);
+
+      setTimeout(() => sparkle.remove(), 4000);
+    }
+
+    // Generate sparkles
+    for (let i = 0; i < 15; i++) {
+      createSparkle();
+    }
+
+    setInterval(createSparkle, 800);
+  </script>
+
+</body>
+
+</html>
